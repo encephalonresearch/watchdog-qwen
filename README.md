@@ -6,7 +6,7 @@
   <a href="https://huggingface.co/ScriptBoyDK7/watchdog-qwen">Download Weights</a> &nbsp;·&nbsp;
   <a href="#results">Results</a> &nbsp;·&nbsp;
   <a href="#quick-start">Quick Start</a> &nbsp;·&nbsp;
-  <em>Blog Post (coming soon)</em> &nbsp;·&nbsp;
+  <a href="https://encephalonresearch.github.io/research/watchdog-qwen/">Read the Blog Post</a> &nbsp;·&nbsp;
   <a href="LICENSE">MIT License</a>
 </p>
 
@@ -28,7 +28,7 @@ Most AI safety setups run a **second, separate guardrail model** to check every 
 - **Compact footprint:** `33.4M` parameters for 3B, `37.0M` for 7B (`<1%` of the base model).
 - **More than yes/no:** Produces a calibrated live risk score, attack-type fingerprints, and 5-shot custom tripwires without retraining.
 
-> *This repository focuses strictly on what Watchdog-Qwen is and reproducing the results. Full methodology and design details will be shared in our upcoming blog post on the Encephalon Research site.*
+> *This repository focuses strictly on what Watchdog-Qwen is and reproducing the results. For the full methodology, design story, and analysis, read the [Watchdog-Qwen blog post](https://encephalonresearch.github.io/research/watchdog-qwen/) on Encephalon Research.*
 
 ---
 
@@ -142,5 +142,5 @@ watchdog-qwen/
 ## Links & License
 
 - **Weights:** [huggingface.co/ScriptBoyDK7/watchdog-qwen](https://huggingface.co/ScriptBoyDK7/watchdog-qwen)
-- **Blog post:** *Coming soon on Encephalon Research*
+- **Blog post:** [encephalonresearch.github.io/research/watchdog-qwen](https://encephalonresearch.github.io/research/watchdog-qwen/)
 - **License:** [MIT](LICENSE)
