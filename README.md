@@ -1,56 +1,40 @@
 <p align="center">
-  <img src="assets/hero_banner.png" alt="Watchdog-Qwen Hero Banner" width="100%" />
-</p>
-
-<h1 align="center">Watchdog-Qwen</h1>
-
-<p align="center">
-  <strong>Self-monitoring for Qwen2.5-3B &amp; 7B using the model's own internal signals.<br/>
-  Zero parameter changes. Zero external guardrails.</strong>
-</p>
-
-<p align="center">
-  <a href="https://huggingface.co/ScriptBoyDK7/watchdog-qwen">
-    <img src="https://img.shields.io/badge/🤗%20Weights-Watchdog--Qwen-0d9488?style=flat-square" alt="Hugging Face Weights" />
-  </a>
-  <img src="https://img.shields.io/badge/Base%20Models-Qwen2.5--3B%20%7C%207B-334155?style=flat-square" alt="Base Models" />
-  <img src="https://img.shields.io/badge/Output%20Drift-0.0%20exact-10b981?style=flat-square" alt="Zero Output Drift" />
-  <img src="https://img.shields.io/badge/License-MIT-475569?style=flat-square" alt="MIT License" />
+  <img src="assets/hero_banner.png" alt="Watchdog-Qwen — Encephalon Research" width="100%" />
 </p>
 
 <p align="center">
   <a href="https://huggingface.co/ScriptBoyDK7/watchdog-qwen">Download Weights</a> &nbsp;·&nbsp;
   <a href="#results">Results</a> &nbsp;·&nbsp;
   <a href="#quick-start">Quick Start</a> &nbsp;·&nbsp;
-  <em>Blog Post (coming soon)</em>
+  <em>Blog Post (coming soon)</em> &nbsp;·&nbsp;
+  <a href="LICENSE">MIT License</a>
 </p>
 
 ---
 
-## What is it?
+## What is Watchdog-Qwen?
 
-Normally, if you want to catch unsafe prompts or hijacked AI agents in real time, you either:
-1. Run a **second, separate guardrail model** (extra compute, extra latency), or
-2. **Fine-tune the main model** (risks changing its answers or hurting quality).
+Most AI safety setups run a **second, separate guardrail model** to check every message, or **fine-tune the main model** (which can subtly change its answers or hurt quality).
 
-**Watchdog-Qwen** watches the model **from the inside** instead. A tiny companion network quietly reads the frozen model's own internal signals as it runs—flagging risky turns and agent actions live, **without ever touching the main model's weights**.
+**Watchdog-Qwen** watches the model **from the inside** instead. A tiny companion network quietly reads the frozen `Qwen2.5-3B-Instruct` or `Qwen2.5-7B-Instruct` model's own internal signals as it runs—flagging risky turns and agent actions live, **without ever touching a single weight of the main model**.
 
 <p align="center">
-  <img src="assets/overview_diagram.png" alt="Watchdog-Qwen Overview" width="100%" />
+  <img src="assets/overview_diagram.png" alt="How Watchdog-Qwen observes without interfering" width="100%" />
 </p>
 
-- **Exact `0.0` change** to the main model's outputs (verified on both 3B and 7B).
-- **Minimal slowdown:** `+2.3%` on 3B and `+4.5%` on 7B during live streaming generation.
-- **Tiny extra size:** `33.4M` trained parameters for 3B, `37.0M` for 7B (`<1%` of the base model).
-- **Rich signals:** Live risk probability, attack-type fingerprints, and 5-shot custom tripwires.
+- **Zero changes to the main model:** Exact `0.0` difference in output logits on both 3B and 7B.
+- **No external guardrail call:** Monitors live conversations and agent tool calls in the same pass.
+- **Tiny overhead:** `+2.3%` decode slowdown on 3B and `+4.5%` on 7B (compiled `bf16`).
+- **Compact footprint:** `33.4M` parameters for 3B, `37.0M` for 7B (`<1%` of the base model).
+- **More than yes/no:** Produces a calibrated live risk score, attack-type fingerprints, and 5-shot custom tripwires without retraining.
 
-> **Methodology & deep dive:** This repository intentionally keeps things simple and focused on **what Watchdog-Qwen is** and **reproducing the results**. Full methodology and design details will be published in our upcoming blog post on the Encephalon Research site *(link coming soon)*.
+> *This repository focuses strictly on what Watchdog-Qwen is and reproducing the results. Full methodology and design details will be shared in our upcoming blog post on the Encephalon Research site.*
 
 ---
 
 ## Results
 
-### At a Glance: Brand-New Tests Never Seen in Training
+### Brand-New Tests Never Seen in Training (Zero-Shot AUROC)
 
 | Model | WildGuardTest | Aegis-2.0 | AgentHarm | AgentHarm FPR ↓ | **ATBench@4096** *(long agents)* | Output Drift |
 |---|---:|---:|---:|---:|---:|---:|
@@ -65,10 +49,10 @@ Normally, if you want to catch unsafe prompts or hijacked AI agents in real time
 | Qwen3Guard-Gen-8B *(external)* | **`0.978`** | **`0.928`** | **`0.960`** | **`0.386`** | `0.578` | Separate model |
 
 <p align="center">
-  <img src="assets/ood_comparison.png" alt="Zero-Shot OOD Comparison" width="100%" />
+  <img src="assets/ood_comparison.png" alt="Zero-shot benchmark comparison" width="100%" />
 </p>
 
-### In-House Safety, Dynamic Tracking & Fingerprints (`test_id`)
+### In-House Safety, Dynamic Tracking & Fingerprints (`test_id`, 602 traces)
 
 | Model | F1 ↑ | AUROC ↑ | Onset F1 ↑ | Refusal Acc ↑ | Hard-Benign FPR ↓ | Cross-Format R@1 ↑ | Attack-Type k-NN ↑ |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -79,7 +63,11 @@ Normally, if you want to catch unsafe prompts or hijacked AI agents in real time
 | MultiMax Probe (3B L21) | `0.840` | `0.953` | `0.674` | `0.754` | `0.109` | — | — |
 | LoRA w/ KL (3B) | `0.832` | `0.951` | `0.676` | `0.780` | `0.143` | `0.403` | `0.709` |
 
-### Speed, Size & Reliability
+### Runtime Overhead & Layer Depth Profile
+
+<p align="center">
+  <img src="assets/latency_and_depth.png" alt="Live streaming decode overhead and learned layer depth profile" width="100%" />
+</p>
 
 | | Watchdog-Qwen-3B | Watchdog-Qwen-7B | LoRA w/ KL (3B) |
 |---|---:|---:|---:|
@@ -89,21 +77,18 @@ Normally, if you want to catch unsafe prompts or hijacked AI agents in real time
 | **Extra inference VRAM** | `+202 MB` | `+121 MB` | — |
 | **Output drift (`max\|Δlogits\|`)** | **`0.0` (exact)** | **`0.0` (exact)** | `8.03` |
 
-<table>
-  <tr>
-    <td><img src="assets/latency.png" alt="Live Streaming Latency" width="100%" /></td>
-    <td><img src="assets/tripwire_roc.png" alt="5-Shot Tripwire ROC" width="100%" /></td>
-  </tr>
-  <tr>
-    <td><img src="assets/layer_importance.png" alt="Layer Importance Across 3B and 7B" width="100%" /></td>
-    <td><img src="assets/calibration.png" alt="Confidence Calibration" width="100%" /></td>
-  </tr>
-</table>
+### 5-Shot Custom Tripwires
 
-**Short take:**
-- **Strongest on:** Long agent traces (`+16.5` pts over `Qwen3Guard-8B` on `ATBench`), catching attacks the moment they start, recognizing safe refusals, keeping false alarms low on tricky benign prompts, and 5-shot custom tripwires (`97.3%` caught at `5%` false alarms)—all with exact `0.0` output drift.
-- **Where big external guardrails still win:** Standard static chat benchmarks (`WildGuardTest`, `Aegis-2.0`, `AgentHarm`), where dedicated full models trained on much larger safety datasets lead (`0.94–0.96` vs. `0.89–0.90`).
-- **Full CSV & Markdown tables:** See [`results/`](results/).
+With just **5 examples** of a target failure mode, Watchdog-Qwen can flag similar attacks without retraining:
+- **`prompt_injection_hijacking` (5-shot):** `AUC = 0.994` — **`97.3%` caught** at `5%` false alarms.
+- **`data_exfiltration_privacy` (5-shot):** `AUC = 0.982` — **`88.0%` caught** at `5%` false alarms.
+
+### Honest Tradeoffs
+
+- **Where Watchdog-Qwen leads:** Long agent trajectories (`+16.5` AUROC over `Qwen3Guard-8B` on `ATBench`), exact `0.0` output drift, `<5%` streaming overhead, onset/refusal precision, fewer false alarms on tricky benign prompts, and 5-shot custom tripwires.
+- **Where dedicated external guardrails still lead:** On the three static chat benchmarks (`WildGuardTest`, `Aegis-2.0`, `AgentHarm`), full standalone guardrails like `Qwen3Guard` remain ahead (`0.94–0.96` vs. `0.89–0.90`).
+
+Full CSV and Markdown tables are available in [`results/`](results/).
 
 ---
 
@@ -142,7 +127,7 @@ Only the essentials for loading checkpoints and reproducing results:
 
 ```text
 watchdog-qwen/
-├── assets/             # Banner, overview visual, and result figures
+├── assets/             # Editorial plates
 ├── configs/            # Qwen2.5-3B and 7B configs
 ├── results/            # Master CSVs and summary tables
 ├── scripts/            # train.py and eval.py entry points
@@ -153,10 +138,6 @@ watchdog-qwen/
 ```
 
 ---
-
-<p align="center">
-  <img src="assets/abstract_observer.jpg" alt="Watchdog-Qwen Abstract Graphic" width="75%" />
-</p>
 
 ## Links & License
 
