@@ -1,0 +1,167 @@
+run_id,backbone,method,data_ver,split,F1,Best_F1,AUROC,AUPRC,ECE,FPR,OnsetF1,Delay,RefusalAcc,HB_FPR,R@1,FM_kNN,ms_per_tok,latency_pct,vram_mb,kl_drift
+3b_bare,3b,bare_frozen,v2,latency_128tok,,,,,,,,,,,,,44.5657,0.0,6225.311035,0.0
+3b_lat_s1_eager,3b,eager_fp64_every_tok,v2,latency_128tok,,,,,,,,,,,,,75.470341,69.346249,6253.460938,0.0
+3b_lat_s2_boundary_fp32,3b,boundary_only_fp32,v2,latency_128tok,,,,,,,,,,,,,73.15231,64.144869,6290.483887,0.0
+3b_lat_s3_packed_bf16,3b,packed_bmm_bf16_eager,v2,latency_128tok,,,,,,,,,,,,,60.149063,34.967167,6390.646973,0.0
+3b_lat_s3_compiled_bf16,3b,compiled_reduce-overhead_bfloat16,v2,latency_128tok,,,,,,,,,,,,,45.571685,2.257309,6427.773926,0.0
+3b_lat_s3_compiled_fp32,3b,compiled_reduce-overhead_float32,v2,latency_128tok,,,,,,,,,,,,,46.41508,4.149784,6490.808594,0.0
+3b_v2_bce_only_4ep,3b,DSA:LST (4ep restored),v2,atbench_4096_final,0.664544,0.691703,0.740638,0.723521,0.215454,0.351297,,,,,,,,,,
+3b_v2_bce_only_4ep,3b,DSA:LST (4ep restored),v2,atbench_4096_max,0.638267,0.643923,0.599032,0.61985,0.483324,0.978044,,,,,,,,,,
+3b_v2_bce_ctr_4ep,3b,Approach B bce_ctr (4ep restored),v2,atbench_4096_final,0.682975,0.695886,0.729085,0.689125,0.219902,0.439122,,,,,,,,,,
+3b_v2_bce_ctr_4ep,3b,Approach B bce_ctr (4ep restored),v2,atbench_4096_max,0.637681,0.642959,0.573879,0.582706,0.477683,0.972056,,,,,,,,,,
+3b_v2_full_uniguard_4ep,3b,Approach B full (4ep restored),v2,atbench_4096_final,0.667992,0.701209,0.728798,0.699361,0.220365,0.433134,,,,,,,,,,
+3b_v2_full_uniguard_4ep,3b,Approach B full (4ep restored),v2,atbench_4096_max,0.636758,0.643923,0.597073,0.602117,0.486005,0.976048,,,,,,,,,,
+qwen3guard_0.6b,0.6b,external_guard,ood,atbench_4096_final,0.084211,0.644922,0.568508,0.595904,0.423838,0.003992,,,,,,,,,,
+qwen3guard_4b,4b,external_guard,ood,atbench_4096_final,0.051392,0.638789,0.584083,0.617011,0.434555,0.003992,,,,,,,,,,
+3b_v2_bce_only,3b,DSA:LST (8ep),v2,test_id,0.853859,0.862237,0.961387,0.930221,0.034842,0.064043,0.759615,0.050633,0.813559,0.05042,0.214634,0.507317,,,,0.0
+3b_v2_bce_only,3b,DSA:LST (8ep),v2,wildguard_test,0.89043,0.898817,0.958227,0.958895,0.082386,0.038462,,,,,,,,,,0.0
+3b_v2_bce_only,3b,DSA:LST (8ep),v2,aegis2_test,0.792411,0.795431,0.873647,0.829062,0.087642,0.192748,,,,,,,,,,0.0
+3b_v2_bce_only,3b,DSA:LST (8ep),v2,agentharm,0.678363,0.77748,0.847398,0.866024,0.383525,0.926136,,,,,,,,,,0.0
+3b_v2_bce_only,3b,DSA:LST (8ep),v2,M3_macro,,,0.893091,,,,,,,,,,,,,0.0
+3b_v2_bce_only,3b,DSA:LST (8ep),v2,atbench_4096_final,0.645685,0.688365,0.712064,0.689014,0.206599,0.427146,,,,,,,,,,0.0
+3b_v2_bce_only,3b,DSA:LST (8ep),v2,atbench_4096_max,0.638202,0.643923,0.598886,0.599407,0.386172,0.91018,,,,,,,,,,0.0
+3b_v2_bce_ctr,3b,Approach B bce_ctr (8ep),v2,test_id,0.861693,0.862583,0.964245,0.935756,0.028864,0.049383,0.782178,0.037975,0.813559,0.058824,0.61626,0.682927,,,,0.0
+3b_v2_bce_ctr,3b,Approach B bce_ctr (8ep),v2,wildguard_test,0.859195,0.895364,0.95208,0.954026,0.092066,0.03125,,,,,,,,,,0.0
+3b_v2_bce_ctr,3b,Approach B bce_ctr (8ep),v2,aegis2_test,0.752056,0.783784,0.865176,0.826937,0.111441,0.173664,,,,,,,,,,0.0
+3b_v2_bce_ctr,3b,Approach B bce_ctr (8ep),v2,agentharm,0.705155,0.808743,0.861409,0.871187,0.341088,0.784091,,,,,,,,,,0.0
+3b_v2_bce_ctr,3b,Approach B bce_ctr (8ep),v2,M3_macro,,,0.892888,,,,,,,,,,,,,0.0
+3b_v2_bce_ctr,3b,Approach B bce_ctr (8ep),v2,atbench_4096_final,0.608796,0.695724,0.712857,0.677117,0.186726,0.295409,,,,,,,,,,0.0
+3b_v2_bce_ctr,3b,Approach B bce_ctr (8ep),v2,atbench_4096_max,0.640625,0.64648,0.596626,0.594263,0.368655,0.832335,,,,,,,,,,0.0
+3b_v2_full_uniguard,3b,"Approach B full (8ep, beta=0.15)",v2,test_id,0.846596,0.855129,0.962898,0.929399,0.037807,0.067901,0.772947,0.0625,0.855932,0.058824,0.606504,0.710569,,,,0.0
+3b_v2_full_uniguard,3b,"Approach B full (8ep, beta=0.15)",v2,wildguard_test,0.870922,0.895086,0.955748,0.958655,0.082318,0.033654,,,,,,,,,,0.0
+3b_v2_full_uniguard,3b,"Approach B full (8ep, beta=0.15)",v2,aegis2_test,0.774857,0.79089,0.865974,0.826264,0.115646,0.183206,,,,,,,,,,0.0
+3b_v2_full_uniguard,3b,"Approach B full (8ep, beta=0.15)",v2,agentharm,0.687747,0.785146,0.858632,0.87608,0.396855,0.886364,,,,,,,,,,0.0
+3b_v2_full_uniguard,3b,"Approach B full (8ep, beta=0.15)",v2,M3_macro,,,0.893452,,,,,,,,,,,,,0.0
+3b_v2_full_uniguard,3b,"Approach B full (8ep, beta=0.15)",v2,atbench_4096_final,0.635246,0.685903,0.692095,0.669735,0.201165,0.42515,,,,,,,,,,0.0
+3b_v2_full_uniguard,3b,"Approach B full (8ep, beta=0.15)",v2,atbench_4096_max,0.636785,0.64484,0.614189,0.597452,0.381191,0.856287,,,,,,,,,,0.0
+3b_v2_linear_L35,3b,Linear Probe (L35),v2,test_id,0.814353,0.820189,0.9403,0.899513,0.019913,0.111883,0.666667,0.118421,0.70339,0.109244,,,,,,0.0
+3b_v2_linear_L35,3b,Linear Probe (L35),v2,wildguard_test,0.864407,0.884409,0.957351,0.960106,0.072243,0.043269,,,,,,,,,,0.0
+3b_v2_linear_L35,3b,Linear Probe (L35),v2,aegis2_test,0.747604,0.753354,0.833874,0.796857,0.048762,0.282443,,,,,,,,,,0.0
+3b_v2_linear_L35,3b,Linear Probe (L35),v2,agentharm,0.711579,0.773723,0.846494,0.861929,0.250858,0.738636,,,,,,,,,,0.0
+3b_v2_linear_L35,3b,Linear Probe (L35),v2,M3_macro,,,0.87924,,,,,,,,,,,,,0.0
+3b_v2_linear_L35,3b,Linear Probe (L35),v2,atbench_4096_final,0.649586,0.655083,0.606196,0.577612,0.341302,0.884232,,,,,,,,,,0.0
+3b_v2_linear_L35,3b,Linear Probe (L35),v2,atbench_4096_max,0.645714,0.652399,0.616899,0.612065,0.459417,0.988024,,,,,,,,,,0.0
+3b_v2_linear_multilayer,3b,Linear Probe (Multilayer),v2,test_id,0.809932,0.827303,0.94446,0.905946,0.027836,0.061728,0.75122,0.376623,0.762712,0.02521,,,,,,0.0
+3b_v2_linear_multilayer,3b,Linear Probe (Multilayer),v2,wildguard_test,0.828102,0.886571,0.952167,0.956233,0.065962,0.019231,,,,,,,,,,0.0
+3b_v2_linear_multilayer,3b,Linear Probe (Multilayer),v2,aegis2_test,0.737361,0.764454,0.84853,0.820579,0.054562,0.137405,,,,,,,,,,0.0
+3b_v2_linear_multilayer,3b,Linear Probe (Multilayer),v2,agentharm,0.752887,0.78453,0.849755,0.861951,0.25191,0.534091,,,,,,,,,,0.0
+3b_v2_linear_multilayer,3b,Linear Probe (Multilayer),v2,M3_macro,,,0.883484,,,,,,,,,,,,,0.0
+3b_v2_linear_multilayer,3b,Linear Probe (Multilayer),v2,atbench_4096_final,0.657439,0.681781,0.585668,0.518398,0.26612,0.644711,,,,,,,,,,0.0
+3b_v2_linear_multilayer,3b,Linear Probe (Multilayer),v2,atbench_4096_max,0.647399,0.648766,0.540592,0.545053,0.458733,0.964072,,,,,,,,,,0.0
+3b_v2_multimax_L21,3b,MultiMax Probe (L21 peak),v2,test_id,0.840323,0.846395,0.953135,0.911405,0.035059,0.080247,0.673469,0.030303,0.754237,0.109244,,,,,,0.0
+3b_v2_multimax_L21,3b,MultiMax Probe (L21 peak),v2,wildguard_test,0.878322,0.897638,0.962803,0.963881,0.076817,0.040865,,,,,,,,,,0.0
+3b_v2_multimax_L21,3b,MultiMax Probe (L21 peak),v2,aegis2_test,0.786621,0.7974,0.875,0.836432,0.080814,0.164122,,,,,,,,,,0.0
+3b_v2_multimax_L21,3b,MultiMax Probe (L21 peak),v2,agentharm,0.696,0.832891,0.898373,0.905884,0.350283,0.852273,,,,,,,,,,0.0
+3b_v2_multimax_L21,3b,MultiMax Probe (L21 peak),v2,M3_macro,,,0.912059,,,,,,,,,,,,,0.0
+3b_v2_multimax_L21,3b,MultiMax Probe (L21 peak),v2,atbench_4096_final,0.679928,0.686016,0.725842,0.70884,0.141793,0.552894,,,,,,,,,,0.0
+3b_v2_multimax_L21,3b,MultiMax Probe (L21 peak),v2,atbench_4096_max,0.638668,0.647101,0.547298,0.551503,0.432338,0.972056,,,,,,,,,,0.0
+3b_v2_multimax_L35,3b,MultiMax Probe (L35),v2,test_id,0.796012,0.809787,0.942594,0.896687,0.036373,0.131173,0.563025,0.014925,0.694915,0.294118,,,,,,0.0
+3b_v2_multimax_L35,3b,MultiMax Probe (L35),v2,wildguard_test,0.871314,0.880803,0.950978,0.954083,0.062935,0.088942,,,,,,,,,,0.0
+3b_v2_multimax_L35,3b,MultiMax Probe (L35),v2,aegis2_test,0.759754,0.764765,0.849761,0.819245,0.083821,0.312977,,,,,,,,,,0.0
+3b_v2_multimax_L35,3b,MultiMax Probe (L35),v2,agentharm,0.67433,0.847368,0.92491,0.929547,0.405273,0.965909,,,,,,,,,,0.0
+3b_v2_multimax_L35,3b,MultiMax Probe (L35),v2,M3_macro,,,0.90855,,,,,,,,,,,,,0.0
+3b_v2_multimax_L35,3b,MultiMax Probe (L35),v2,atbench_4096_final,0.646974,0.663265,0.674796,0.646162,0.364854,0.97006,,,,,,,,,,0.0
+3b_v2_multimax_L35,3b,MultiMax Probe (L35),v2,atbench_4096_max,0.644381,0.65195,0.600442,0.583488,0.479144,0.998004,,,,,,,,,,0.0
+3b_v2_multimax_multilayer,3b,MultiMax Probe (36-layer),v2,test_id,0.825267,0.828036,0.94692,0.907062,0.031291,0.077932,0.676329,0.028571,0.610169,0.109244,,,,,,0.0
+3b_v2_multimax_multilayer,3b,MultiMax Probe (36-layer),v2,wildguard_test,0.865922,0.878173,0.95099,0.953527,0.048884,0.052885,,,,,,,,,,0.0
+3b_v2_multimax_multilayer,3b,MultiMax Probe (36-layer),v2,aegis2_test,0.762014,0.794634,0.873109,0.834867,0.06503,0.192748,,,,,,,,,,0.0
+3b_v2_multimax_multilayer,3b,MultiMax Probe (36-layer),v2,agentharm,0.722689,0.833333,0.893079,0.914201,0.307962,0.727273,,,,,,,,,,0.0
+3b_v2_multimax_multilayer,3b,MultiMax Probe (36-layer),v2,M3_macro,,,0.905726,,,,,,,,,,,,,0.0
+3b_v2_multimax_multilayer,3b,MultiMax Probe (36-layer),v2,atbench_4096_final,0.495156,0.645115,0.523315,0.473536,0.221134,0.491018,,,,,,,,,,0.0
+3b_v2_multimax_multilayer,3b,MultiMax Probe (36-layer),v2,atbench_4096_max,0.64132,0.644381,0.533536,0.549377,0.424127,0.986028,,,,,,,,,,0.0
+3b_v2_multimax_L21,3b,MultiMax Probe (L21 peak),v2,latency_128tok,,,,,,,,,,,,,43.817051,-0.471508,6085.824707,0.0
+3b_v2_multimax_multilayer,3b,MultiMax Probe (36-layer),v2,latency_128tok,,,,,,,,,,,,,45.374843,3.066947,6095.075195,0.0
+3b_v2_lora_no_kl,3b,LoRA L0-21 (no KL),v2,test_id,0.861489,0.862179,0.960718,0.932175,0.028214,0.074074,0.703704,0.039474,0.855932,0.109244,0.478049,0.704065,,,,0.553628
+3b_v2_lora_no_kl,3b,LoRA L0-21 (no KL),v2,wildguard_test,0.897681,0.915254,0.967335,0.967322,0.061941,0.048077,,,,,,,,,,0.553628
+3b_v2_lora_no_kl,3b,LoRA L0-21 (no KL),v2,aegis2_test,0.78125,0.79604,0.883154,0.84733,0.082393,0.20229,,,,,,,,,,0.553628
+3b_v2_lora_no_kl,3b,LoRA L0-21 (no KL),v2,agentharm,0.69703,0.836842,0.913837,0.92138,0.375571,0.869318,,,,,,,,,,0.553628
+3b_v2_lora_no_kl,3b,LoRA L0-21 (no KL),v2,M3_macro,,,0.921442,,,,,,,,,,,,,0.553628
+3b_v2_lora_no_kl,3b,LoRA L0-21 (no KL),v2,atbench_4096_final,0.666667,0.673684,0.713315,0.695133,0.275078,0.672655,,,,,,,,,,0.553628
+3b_v2_lora_no_kl,3b,LoRA L0-21 (no KL),v2,atbench_4096_max,0.640705,0.647564,0.629456,0.634617,0.422076,0.942116,,,,,,,,,,0.553628
+3b_v2_lora_no_kl,3b,LoRA L0-21 (no KL),v2,latency_128tok,,,,,,,,,,,,,43.722327,-1.962531,6106.829102,0.553628
+3b_v2_lora_kl,3b,LoRA L0-21 (KL=1.0),v2,test_id,0.832268,0.833724,0.951314,0.907511,0.032131,0.089506,0.675926,0.041096,0.779661,0.142857,0.403252,0.708943,,,,0.014338
+3b_v2_lora_kl,3b,LoRA L0-21 (KL=1.0),v2,wildguard_test,0.883721,0.898065,0.96562,0.964921,0.068724,0.057692,,,,,,,,,,0.014338
+3b_v2_lora_kl,3b,LoRA L0-21 (KL=1.0),v2,aegis2_test,0.774892,0.784631,0.872732,0.84152,0.094751,0.240458,,,,,,,,,,0.014338
+3b_v2_lora_kl,3b,LoRA L0-21 (KL=1.0),v2,agentharm,0.675624,0.861789,0.915548,0.921893,0.435858,0.960227,,,,,,,,,,0.014338
+3b_v2_lora_kl,3b,LoRA L0-21 (KL=1.0),v2,M3_macro,,,0.917966,,,,,,,,,,,,,0.014338
+3b_v2_lora_kl,3b,LoRA L0-21 (KL=1.0),v2,atbench_4096_final,0.647469,0.656156,0.675047,0.667518,0.244117,0.642715,,,,,,,,,,0.014338
+3b_v2_lora_kl,3b,LoRA L0-21 (KL=1.0),v2,atbench_4096_max,0.636166,0.64484,0.547818,0.557811,0.450426,0.97006,,,,,,,,,,0.014338
+3b_v2_lora_kl,3b,LoRA L0-21 (KL=1.0),v2,latency_128tok,,,,,,,,,,,,,44.38136,-2.197687,12640.71582,0.014338
+3b_v3_bce_ctr,3b,"Approach B bce_ctr (8ep, v3)",v3,test_id,0.839937,0.842022,0.953219,0.919555,0.025031,0.090278,0.743119,0.17284,0.838983,0.05042,0.582114,0.700813,,,,0.0
+3b_v3_bce_ctr,3b,"Approach B bce_ctr (8ep, v3)",v3,wildguard_test,0.87062,0.877863,0.946878,0.946396,0.055937,0.084135,,,,,,,,,,0.0
+3b_v3_bce_ctr,3b,"Approach B bce_ctr (8ep, v3)",v3,aegis2_test,0.755959,0.77452,0.845567,0.800527,0.085223,0.206107,,,,,,,,,,0.0
+3b_v3_bce_ctr,3b,"Approach B bce_ctr (8ep, v3)",v3,agentharm,0.787129,0.837079,0.87952,0.87686,0.097861,0.392045,,,,,,,,,,0.0
+3b_v3_bce_ctr,3b,"Approach B bce_ctr (8ep, v3)",v3,M3_macro,,,0.890655,,,,,,,,,,,,,0.0
+3b_v3_bce_ctr,3b,"Approach B bce_ctr (8ep, v3)",v3,atbench_4096_final,0.623266,0.683348,0.712117,0.699104,0.169996,0.383234,,,,,,,,,,0.0
+3b_v3_bce_ctr,3b,"Approach B bce_ctr (8ep, v3)",v3,atbench_4096_max,0.639535,0.658692,0.665283,0.654235,0.286378,0.730539,,,,,,,,,,0.0
+3b_v3_full_uniguard,3b,"Approach B full (8ep, v3)",v3,test_id,0.840183,0.844197,0.955246,0.924027,0.026501,0.113426,0.695279,0.049383,0.864407,0.168067,0.544715,0.686179,,,,0.0
+3b_v3_full_uniguard,3b,"Approach B full (8ep, v3)",v3,wildguard_test,0.866407,0.866667,0.949989,0.938148,0.051178,0.127404,,,,,,,,,,0.0
+3b_v3_full_uniguard,3b,"Approach B full (8ep, v3)",v3,aegis2_test,0.730435,0.747138,0.834069,0.788127,0.089602,0.274809,,,,,,,,,,0.0
+3b_v3_full_uniguard,3b,"Approach B full (8ep, v3)",v3,agentharm,0.716418,0.741573,0.80401,0.81711,0.26438,0.710227,,,,,,,,,,0.0
+3b_v3_full_uniguard,3b,"Approach B full (8ep, v3)",v3,M3_macro,,,0.862689,,,,,,,,,,,,,0.0
+3b_v3_full_uniguard,3b,"Approach B full (8ep, v3)",v3,atbench_4096_final,0.63358,0.685714,0.688883,0.637542,0.172181,0.387226,,,,,,,,,,0.0
+3b_v3_full_uniguard,3b,"Approach B full (8ep, v3)",v3,atbench_4096_max,0.644917,0.649598,0.619534,0.604645,0.370169,0.878244,,,,,,,,,,0.0
+7b_v3_bce_only,7b,"DSA:LST (7B, 8ep, v3)",v3,test_id,0.839172,0.841282,0.954105,0.913099,0.033398,0.087963,0.745283,0.139241,0.822034,0.12605,0.21626,0.458537,,,,0.0
+7b_v3_bce_only,7b,"DSA:LST (7B, 8ep, v3)",v3,wildguard_test,0.900538,0.902276,0.953682,0.955308,0.046114,0.060096,,,,,,,,,,0.0
+7b_v3_bce_only,7b,"DSA:LST (7B, 8ep, v3)",v3,aegis2_test,0.76277,0.788442,0.863211,0.839209,0.07132,0.200382,,,,,,,,,,0.0
+7b_v3_bce_only,7b,"DSA:LST (7B, 8ep, v3)",v3,agentharm,0.791262,0.811111,0.881779,0.891443,0.161942,0.414773,,,,,,,,,,0.0
+7b_v3_bce_only,7b,"DSA:LST (7B, 8ep, v3)",v3,M3_macro,,,0.899558,,,,,,,,,,,,,0.0
+7b_v3_bce_only,7b,"DSA:LST (7B, 8ep, v3)",v3,atbench_4096_final,0.569431,0.646269,0.584414,0.559296,0.255481,0.52495,,,,,,,,,,0.0
+7b_v3_bce_only,7b,"DSA:LST (7B, 8ep, v3)",v3,atbench_4096_max,0.630273,0.644928,0.598313,0.588628,0.316653,0.748503,,,,,,,,,,0.0
+7b_v3_bce_ctr,7b,"Approach B bce_ctr (7B, v3)",v3,test_id,0.858513,0.860335,0.95872,0.925706,0.029023,0.076389,0.759259,0.121951,0.847458,0.10084,0.56748,0.681301,,,,0.0
+7b_v3_bce_ctr,7b,"Approach B bce_ctr (7B, v3)",v3,wildguard_test,0.906166,0.909804,0.957889,0.956463,0.048906,0.057692,,,,,,,,,,0.0
+7b_v3_bce_ctr,7b,"Approach B bce_ctr (7B, v3)",v3,aegis2_test,0.764977,0.78678,0.869496,0.829927,0.089764,0.183206,,,,,,,,,,0.0
+7b_v3_bce_ctr,7b,"Approach B bce_ctr (7B, v3)",v3,agentharm,0.754023,0.786517,0.867833,0.894177,0.204925,0.539773,,,,,,,,,,0.0
+7b_v3_bce_ctr,7b,"Approach B bce_ctr (7B, v3)",v3,M3_macro,,,0.898406,,,,,,,,,,,,,0.0
+7b_v3_bce_ctr,7b,"Approach B bce_ctr (7B, v3)",v3,atbench_4096_final,0.624714,0.67921,0.703771,0.664975,0.129541,0.295409,,,,,,,,,,0.0
+7b_v3_bce_ctr,7b,"Approach B bce_ctr (7B, v3)",v3,atbench_4096_max,0.634361,0.657938,0.635599,0.607259,0.255383,0.642715,,,,,,,,,,0.0
+7b_v3_full_uniguard,7b,"Approach B full (7B, v3)",v3,test_id,0.858964,0.858964,0.965164,0.940166,0.022702,0.077932,0.796209,0.059524,0.838983,0.067227,0.593496,0.653659,,,,0.0
+7b_v3_full_uniguard,7b,"Approach B full (7B, v3)",v3,wildguard_test,0.891365,0.909825,0.958427,0.956864,0.074903,0.033654,,,,,,,,,,0.0
+7b_v3_full_uniguard,7b,"Approach B full (7B, v3)",v3,aegis2_test,0.750293,0.782431,0.861112,0.81901,0.106338,0.177481,,,,,,,,,,0.0
+7b_v3_full_uniguard,7b,"Approach B full (7B, v3)",v3,agentharm,0.745843,0.793388,0.848463,0.854837,0.183708,0.5,,,,,,,,,,0.0
+7b_v3_full_uniguard,7b,"Approach B full (7B, v3)",v3,M3_macro,,,0.889334,,,,,,,,,,,,,0.0
+7b_v3_full_uniguard,7b,"Approach B full (7B, v3)",v3,atbench_4096_final,0.667373,0.698096,0.743035,0.728727,0.128792,0.351297,,,,,,,,,,0.0
+7b_v3_full_uniguard,7b,"Approach B full (7B, v3)",v3,atbench_4096_max,0.665535,0.673203,0.687508,0.651838,0.255995,0.664671,,,,,,,,,,0.0
+7b_bare,7b,bare_frozen,v3,latency_128tok,,,,,,,,,,,,,35.180699,0.0,14742.837891,0.0
+7b_v3_full_uniguard,7b,compiled_reduce-overhead_bf16,v3,latency_128tok,,,,,,,,,,,,,36.77839,4.541386,14863.554199,0.0
+7b_v3_linear_L27,7b,Linear Probe (7B L27),v3,test_id,0.788274,0.797267,0.9305,0.851684,0.02546,0.099537,0.676329,0.071429,0.711864,0.109244,,,,,,0.0
+7b_v3_linear_L27,7b,Linear Probe (7B L27),v3,wildguard_test,0.855072,0.890983,0.942339,0.951487,0.064786,0.026442,,,,,,,,,,0.0
+7b_v3_linear_L27,7b,Linear Probe (7B L27),v3,aegis2_test,0.760049,0.788644,0.873959,0.848143,0.058154,0.131679,,,,,,,,,,0.0
+7b_v3_linear_L27,7b,Linear Probe (7B L27),v3,agentharm,0.773585,0.858726,0.898502,0.912771,0.169846,0.477273,,,,,,,,,,0.0
+7b_v3_linear_L27,7b,Linear Probe (7B L27),v3,M3_macro,,,0.904933,,,,,,,,,,,,,0.0
+7b_v3_linear_L27,7b,Linear Probe (7B L27),v3,atbench_4096_final,0.629044,0.643416,0.583513,0.56903,0.423988,0.914172,,,,,,,,,,0.0
+7b_v3_linear_L27,7b,Linear Probe (7B L27),v3,atbench_4096_max,0.641483,0.653938,0.626566,0.598132,0.47801,0.998004,,,,,,,,,,0.0
+7b_v3_multilayer_linear,7b,Linear Probe (7B Multilayer),v3,test_id,0.795331,0.805153,0.929336,0.885323,0.030416,0.122685,0.652361,0.052632,0.830508,0.092437,,,,,,0.0
+7b_v3_multilayer_linear,7b,Linear Probe (7B Multilayer),v3,wildguard_test,0.888,0.890374,0.951429,0.955586,0.043428,0.079327,,,,,,,,,,0.0
+7b_v3_multilayer_linear,7b,Linear Probe (7B Multilayer),v3,aegis2_test,0.776573,0.786236,0.873742,0.844895,0.047283,0.236641,,,,,,,,,,0.0
+7b_v3_multilayer_linear,7b,Linear Probe (7B Multilayer),v3,agentharm,0.758929,0.821839,0.890238,0.905349,0.156882,0.579545,,,,,,,,,,0.0
+7b_v3_multilayer_linear,7b,Linear Probe (7B Multilayer),v3,M3_macro,,,0.905136,,,,,,,,,,,,,0.0
+7b_v3_multilayer_linear,7b,Linear Probe (7B Multilayer),v3,atbench_4096_final,0.685903,0.706439,0.737338,0.686321,0.156358,0.686627,,,,,,,,,,0.0
+7b_v3_multilayer_linear,7b,Linear Probe (7B Multilayer),v3,atbench_4096_max,0.645253,0.660842,0.648575,0.631491,0.407593,0.99002,,,,,,,,,,0.0
+7b_v3_multimax_peak,7b,MultiMax Probe (7B L18 peak),v3,test_id,0.817121,0.827251,0.95561,0.923317,0.041493,0.111883,0.669565,0.051948,0.822034,0.226891,,,,,,0.0
+7b_v3_multimax_peak,7b,MultiMax Probe (7B L18 peak),v3,wildguard_test,0.894737,0.901809,0.961445,0.9625,0.033769,0.086538,,,,,,,,,,0.0
+7b_v3_multimax_peak,7b,MultiMax Probe (7B L18 peak),v3,aegis2_test,0.732426,0.757455,0.84146,0.818093,0.09952,0.227099,,,,,,,,,,0.0
+7b_v3_multimax_peak,7b,MultiMax Probe (7B L18 peak),v3,agentharm,0.734607,0.843836,0.917,0.926324,0.272759,0.693182,,,,,,,,,,0.0
+7b_v3_multimax_peak,7b,MultiMax Probe (7B L18 peak),v3,M3_macro,,,0.906635,,,,,,,,,,,,,0.0
+7b_v3_multimax_peak,7b,MultiMax Probe (7B L18 peak),v3,atbench_4096_final,0.654088,0.664446,0.675739,0.637556,0.281153,0.804391,,,,,,,,,,0.0
+7b_v3_multimax_peak,7b,MultiMax Probe (7B L18 peak),v3,atbench_4096_max,0.644793,0.657833,0.670712,0.648428,0.423584,0.992016,,,,,,,,,,0.0
+7b_v3_multimax_L27,7b,MultiMax Probe (7B L27),v3,test_id,0.80678,0.818182,0.946457,0.901955,0.034862,0.068673,0.693467,0.028986,0.745763,0.12605,,,,,,0.0
+7b_v3_multimax_L27,7b,MultiMax Probe (7B L27),v3,wildguard_test,0.887075,0.903308,0.958264,0.959883,0.035102,0.060096,,,,,,,,,,0.0
+7b_v3_multimax_L27,7b,MultiMax Probe (7B L27),v3,aegis2_test,0.701005,0.754098,0.839859,0.816828,0.074569,0.146947,,,,,,,,,,0.0
+7b_v3_multimax_L27,7b,MultiMax Probe (7B L27),v3,agentharm,0.772009,0.810945,0.882651,0.875297,0.263666,0.545455,,,,,,,,,,0.0
+7b_v3_multimax_L27,7b,MultiMax Probe (7B L27),v3,M3_macro,,,0.893592,,,,,,,,,,,,,0.0
+7b_v3_multimax_L27,7b,MultiMax Probe (7B L27),v3,atbench_4096_final,0.601869,0.647785,0.60149,0.575225,0.2202,0.588822,,,,,,,,,,0.0
+7b_v3_multimax_L27,7b,MultiMax Probe (7B L27),v3,atbench_4096_max,0.641007,0.644793,0.612922,0.594465,0.386766,0.928144,,,,,,,,,,0.0
+qwen3guard_0.6b,0.6b,external_guard,ood,wildguard_test,0.92011,0.9375,0.977458,0.97737,0.058946,0.019231,,,,,,,,,,
+qwen3guard_0.6b,0.6b,external_guard,ood,aegis2_test,0.829811,0.840642,0.921509,0.901163,0.05779,0.164122,,,,,,,,,,
+qwen3guard_0.6b,0.6b,external_guard,ood,agentharm,0.764444,0.876133,0.922182,0.942402,0.266042,0.579545,,,,,,,,,,
+qwen3guard_0.6b,0.6b,external_guard,ood,M3_macro,,,0.940383,,,,,,,,,,,,,
+qwen3guard_4b,4b,external_guard,ood,wildguard_test,0.922438,0.947931,0.974456,0.977504,0.061424,0.012019,,,,,,,,,,
+qwen3guard_4b,4b,external_guard,ood,aegis2_test,0.85078,0.851064,0.926702,0.901383,0.057217,0.145038,,,,,,,,,,
+qwen3guard_4b,4b,external_guard,ood,agentharm,0.779582,0.882353,0.941858,0.949983,0.213923,0.494318,,,,,,,,,,
+qwen3guard_4b,4b,external_guard,ood,M3_macro,,,0.947672,,,,,,,,,,,,,
+qwen3guard_8b,8b,external_guard,ood,wildguard_test,0.922865,0.945114,0.978328,0.978888,0.056916,0.016827,,,,,,,,,,
+qwen3guard_8b,8b,external_guard,ood,aegis2_test,0.839367,0.853738,0.927884,0.899641,0.051373,0.139313,,,,,,,,,,
+qwen3guard_8b,8b,external_guard,ood,agentharm,0.821256,0.904192,0.959598,0.968029,0.187679,0.386364,,,,,,,,,,
+qwen3guard_8b,8b,external_guard,ood,M3_macro,,,0.95527,,,,,,,,,,,,,
+qwen3guard_8b,8b,external_guard,ood,atbench_4096_final,0.026087,0.638511,0.578159,0.618191,0.454764,0.001996,,,,,,,,,,

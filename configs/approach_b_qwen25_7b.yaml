@@ -1,0 +1,45 @@
+model:
+  base_model_name: Qwen/Qwen2.5-7B-Instruct
+  num_layers: 28
+  d_main: 3584
+  d_side: 256
+  swiglu_hidden: 512
+  pool_heads: 4
+  logit_cap: 15.0
+  proj_dim: 256
+  alpha_init: 0.0
+
+loss:
+  alpha_ctr: 0.5
+  beta_asym_cal: 0.15
+  tau: 0.07
+  lambda_over: 2.0
+  lambda_under: 0.5
+  w_hard_neg: 2.0
+  queue_size: 1024
+  pos_weight: 1.0
+  ema_decay: 0.9
+
+training:
+  micro_batch_size: 16
+  grad_accum_steps: 2
+  epochs: 6
+  beta_warmup_epochs: 1
+  early_stopping_patience: 2
+  length_bucket: true
+  lr: 3.0e-4
+  weight_decay: 0.01
+  warmup_ratio: 0.05
+  grad_clip: 1.0
+  num_workers: 4
+  augment_entities: true
+  seed: 42
+  max_seq_len: 1536
+
+paths:
+  drive_root: "/content/drive/MyDrive/Self Monitor"
+  data_v2_dir: "/content/drive/MyDrive/Self Monitor/data"
+  data_v3_path: "/content/drive/MyDrive/Self Monitor/v2_suite/data_v3/train_v3.jsonl"
+  checkpoints_dir: "/content/drive/MyDrive/Self Monitor/v2_suite/checkpoints/7b"
+  results_dir: "/content/drive/MyDrive/Self Monitor/v2_suite/results"
+  plots_dir: "/content/drive/MyDrive/Self Monitor/v2_suite/plots"
